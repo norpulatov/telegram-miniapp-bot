@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini App Balance</title>
+  <script>
+    async function loadBalance() {
+      const userId = new URLSearchParams(window.location.search).get("user_id");
+      let res = await fetch(`/balance?user_id=${userId}`);
+      let data = await res.json();
+      document.getElementById("bal").innerText = data.balance + " Money";
+    }
+  </script>
+</head>
+<body onload="loadBalance()">
+  <h2>💰 Sizning Money balansingiz</h2>
+  <p id="bal">Yuklanmoqda...</p>
+</body>
+</html>
